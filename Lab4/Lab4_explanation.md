@@ -210,60 +210,71 @@ hex2sseg display_decoder
 and displayed on the seven-segment display.
 
 Part 2: Accumulator
-Part 2 uses a register, an adder/subtractor, and feedback.
+Part 2 builds a 4-bit accumulator. An accumulator stores the result of the previous operation and uses that stored value in the next operation.
 
-The accumulator stores the result of the previous operation and uses it in the next operation.
-
-Its basic equation is:
-Q_next = Q + X
+It performs:
+Q + X
 
 or:
-Q_next = Q - X
+Q - X
 
-depending on the add/subtract control.
+The add_n input determines whether the adder performs addition or subtraction.
 
-The register’s output Q is fed back into the adder/subtractor:
+The accumulator updates only when the load button is pressed.
+How the accumulator works
+The stored value Q is fed back into the adder/subtractor:
 Q → adder/subtractor
 
-The input X also enters the adder/subtractor:
+The switch input X also enters the adder/subtractor:
 X → adder/subtractor
 
-The result of the operation connects to the register’s input D.
+The result becomes the next value:
+sum = Q ± X
 
-When the load button is pressed, the register stores the new result.
+When the load button produces a pulse:
+Q ← sum
 
-For example:
+The new Q value is then displayed and fed back into the next operation.
+
+For example, using addition:
 Initial Q = 0
 X = 3
-Press load → Q = 3
-Press load → Q = 6
-Press load → Q = 9
 
-The register continuously holds the current accumulated value until another load pulse occurs.
+Press load → Q = 0 + 3 = 3
+Press load → Q = 3 + 3 = 6
+Press load → Q = 6 + 3 = 9
 
-The reset button clears the accumulator back to zero.
-Overall purpose of the lab
-This lab demonstrates how to build larger systems by combining smaller modules:
-registers
-    ↓
-register file
-    ↓
-accumulator
-    ↓
-larger processor-style systems
+If you switch to subtraction and set X = 2:
+Press load → Q = 9 - 2 = 7
 
-In Part 1, you created memory-like hardware that can store and retrieve values by address.
+Meaning of each signal
+input [3:0] X
 
-In Part 2, you use a register to remember an arithmetic result and feed that result back into the next operation.
+The 4-bit number from SW3:SW0.
+input add_n
 
-The main concepts practiced were:
-- Parameterized modules
-- Register banks
-- Binary decoders
-- Write-enable signals
-- Read buses
-- Tri-state logic
-- Pushbutton synchronization
-- Register feedback
-- Hierarchical Verilog design
-- Connecting Verilog modules to FPGA switches, buttons, and displays
+The add/subtract control from SW15.
+
+Typically:
+add_n = 0 → addition
+add_n = 1 → subtraction
+
+wire [3:0] q
+
+The current value stored in the accumulator register.
+wire [3:0] sum
+
+The result calculated by the adder/subtractor.
+wire load_pulse
+
+The cleaned one-clock pulse produced when the load button is pressed.
+input reset_n
+
+The active-low reset signal. When it is 0, the accumulator is cleared:
+Q = 0
+
+sseg
+
+The seven-segment signals that display q.
+AN
+Selects which physical seven-segment digit is active.
