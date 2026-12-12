@@ -24,7 +24,7 @@ This FSM is a Mealy machine, so its output depends on both the current state and
 ```
 
 1. Module Ports
-2. 
+   
 ```text
 input clk
 input reset
@@ -126,7 +126,7 @@ x:      1    0    0    1
 state:  IDLE S1   S10  S100
 y:      0    0    0    1
 ```
-Part 1 - even_odd_conseq00
+Part 2 - even_odd_conseq00
 
 This FSM is a Moore machine, so its output depends only on the current state.
 
@@ -215,7 +215,7 @@ state:  S2 S3 S4 S4 S3 S4
 y:      0  0  1  1  0  1
 ```
 
-Part 2 - conseq_sequence
+Part 3 - conseq_sequence
 
 This FSM is a Moore machine. The output is asserted whenever x = 1 or x = 0 for three consecutive clock pulses. In other words, it detects the sequences 111 or 000. Overlapping sequences are allowed, so four or five 0s or 1s in a row also output 1.
 
