@@ -134,4 +134,5 @@ m1 m0 . s1 s0 . ff1 ff0
 The decimal point output (DP) is used as the separator between minutes, seconds, and hundredths.
 
 Overall Operation
+
 The middle button is synchronized, debounced, and turned into a pulse that toggles run. While run is 1, the tick timer produces a pulse every 10 ms. This pulse advances the FF counters, and the carries cascade up to the seconds and minutes. The six BCD digits go to display_mux, which shows them as MM.SS.FF. Pressing the button again pauses the count, and the CPU reset button clears everything to 00.00.00.
