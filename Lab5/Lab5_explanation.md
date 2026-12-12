@@ -118,6 +118,7 @@ sseg_driver #(.FINAL_VALUE(99_999)) display ( ... );
 ```
 
 With a 100 MHz clock, a timer value of 99,999 moves to the next digit about every 1 ms. All 8 digits are refreshed in about 8 ms (roughly 125 Hz), which is fast enough that the display looks continuous with no visible flicker.
+
 Overall Operation
 
 The buttons are conditioned into pulses, and the pulses control the up/down/load counter. The counter value goes through bin2bcd, and the three decimal digits go to the first three inputs of sseg_driver. The driver cycles through the digits and generates sseg, AN, and DP. The remaining digits are disabled.
